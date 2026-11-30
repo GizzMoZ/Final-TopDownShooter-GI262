@@ -16,7 +16,7 @@ GameObject:
   - component: {fileID: -2126415812200673039}
   - component: {fileID: 4977284733628110625}
   - component: {fileID: -6020778596830863112}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: BaseEnemy
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -158,15 +158,15 @@ MonoBehaviour:
   attackType: 0
   idleMode: 0
   waypoints: []
-  patrolSpeed: 1.5
+  patrolSpeed: 3
   waitAtWaypoint: 1
-  sightRange: 8
+  sightRange: 15
   viewAngle: 140
   loseSightTime: 3
   obstacleMask:
     serializedVersion: 2
     m_Bits: 8
-  chaseSpeed: 3
+  chaseSpeed: 6
   investigateSpeed: 2.5
   investigateWait: 2
   usePathfinding: 1

@@ -158,7 +158,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2041261336794234755, guid: b20131ff0632b374d86b5b760067f4f9, type: 3}
       propertyPath: chaseSpeed
-      value: 6
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 2041261336794234755, guid: b20131ff0632b374d86b5b760067f4f9, type: 3}
       propertyPath: lungeRange

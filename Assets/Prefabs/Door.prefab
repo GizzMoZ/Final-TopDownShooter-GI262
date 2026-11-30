@@ -81,5 +81,5 @@ MonoBehaviour:
   requiredKeyId: 
   keyIsUsedUp: 1
   openAngle: 100
-  swingTime: 0.12
+  swingTime: 0.08
   enemiesOpen: 1

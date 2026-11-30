@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class Bullet : MonoBehaviour
 {
-    [SerializeField] LayerMask wallMask;
+    [SerializeField] LayerMask wallMask;   // set to Walls (falls back to the Walls layer if empty)
 
     public int Damage { get; private set; }
 
@@ -10,6 +10,7 @@ public class Bullet : MonoBehaviour
     Vector2 lastPos;
     bool pierce;
     DamageType damageType = DamageType.Ranged;
+    int enemiesHit;
 
     void Awake()
     {
@@ -51,8 +52,12 @@ public class Bullet : MonoBehaviour
         var target = other.GetComponent<IDamageable>();
         if (target != null)
         {
-            target.TakeDamage(Damage, damageType);
-            if (pierce) return;   
+            // the 2nd, 3rd... enemy hit by one piercing bullet earns a bonus
+            KillStyle style = (pierce && enemiesHit > 0) ? KillStyle.PierceExtra : KillStyle.Gun;
+            enemiesHit++;
+
+            target.TakeDamage(Damage, damageType, style);
+            if (pierce) return;   // keeps flying through the enemy
         }
 
         Destroy(gameObject);      // a wall, or an enemy that stops the bullet

@@ -68,13 +68,13 @@ public class EnemyBullet : MonoBehaviour
             var enemy = other.GetComponent<EnemyHealth>();
             if (enemy != null)
             {
-                enemy.TakeDamage(1, DamageType.Special);
+                enemy.TakeDamage(1, DamageType.Special, KillStyle.Reflected);
                 Destroy(gameObject);
                 return;
             }
 
-            if (other.GetComponent<PlayerHealth>() != null) return;   // never hurts the player
-            Destroy(gameObject);                                       // a wall
+            if (other.GetComponent<PlayerHealth>() != null) return;  
+            Destroy(gameObject);                                      
             return;
         }
 

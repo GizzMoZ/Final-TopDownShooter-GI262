@@ -116,11 +116,9 @@ public class CardSelection : MonoBehaviour   // Shows the card pick screen when 
 
     void OnGUI()
     {
-        if (!selecting)
-        {
-            DrawHud();
-            return;
-        }
+        if (Event.current.type != EventType.Repaint) return;
+
+        if (!selecting) return;
 
         int body = Mathf.RoundToInt(Screen.height * 0.022f);
         var title = new GUIStyle(GUI.skin.label)
@@ -154,7 +152,6 @@ public class CardSelection : MonoBehaviour   // Shows the card pick screen when 
 
         GUI.Label(new Rect(0, Screen.height * 0.88f, Screen.width, 40), "Click a card or press 1 - " + cards.Length, hint);
 
-        // our own pointer, since the game's crosshair is hidden behind this screen
         var mouse = Mouse.current;
         if (mouse != null)
         {
@@ -195,7 +192,6 @@ public class CardSelection : MonoBehaviour   // Shows the card pick screen when 
         GUI.Label(new Rect(rect.x + 10, rect.y + 6, 60, 40), slot.ToString(), number);
     }
 
-    // draws a sprite (even one cut out of a sprite sheet), fitted inside the area
     static void DrawSprite(Rect area, Sprite s)
     {
         Texture2D tex = s.texture;

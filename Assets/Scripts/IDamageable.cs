@@ -2,5 +2,5 @@ public enum DamageType { Melee, Ranged, Thrown, Special }   // Special = kills a
 
 public interface IDamageable
 {
-    void TakeDamage(int amount, DamageType type);
+    void TakeDamage(int amount, DamageType type, KillStyle style = KillStyle.Gun);
 }

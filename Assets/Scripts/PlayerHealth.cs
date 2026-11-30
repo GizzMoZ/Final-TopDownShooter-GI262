@@ -79,6 +79,8 @@ public class PlayerHealth : MonoBehaviour
         if (extraHits > 0)
         {
             extraHits--;
+            ScoreManager.BreakCombo();   // being hit ends the combo chain
+
             invulnerableUntil = Time.time + CardManager.GraceTime;
             StartFlash(CardManager.GraceTime);
             return;
@@ -129,6 +131,8 @@ public class PlayerHealth : MonoBehaviour
 
     void OnGUI()
     {
+        if (Event.current.type != EventType.Repaint) return;
+
         if (isDead)
         {
             var deadStyle = new GUIStyle(GUI.skin.label)
@@ -144,13 +148,14 @@ public class PlayerHealth : MonoBehaviour
             return;
         }
 
-        // King: shows whether the crown is still there
+        // King: shows whether the crown is still there (bottom right)
         if (CardManager.ExtraHits > 0)
         {
             var crown = new GUIStyle(GUI.skin.label)
             { alignment = TextAnchor.UpperRight, fontSize = 20, fontStyle = FontStyle.Bold };
             crown.normal.textColor = extraHits > 0 ? new Color(1f, 0.85f, 0.2f) : new Color(1f, 1f, 1f, 0.4f);
-            GUI.Label(new Rect(Screen.width - 520, 84, 500, 30), extraHits > 0 ? "CROWN" : "CROWN BROKEN", crown);
+            GUI.Label(new Rect(Screen.width - 520, Screen.height - 46, 500, 30),
+                      extraHits > 0 ? "CROWN" : "CROWN BROKEN", crown);
         }
     }
 }

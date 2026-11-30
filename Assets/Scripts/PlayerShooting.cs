@@ -39,12 +39,35 @@ public class PlayerShooting : MonoBehaviour
         if (wallMask.value == 0) wallMask = LayerMask.GetMask("Walls");
 
         ApplyCard();
+        ApplyCard();
+        RestoreLoadout();  
+    }
+
+    // called by FloorFlow when the floor is cleared
+    public void SaveLoadout()
+    {
+        LoadoutData.HasSaved = true;
+        LoadoutData.melee = melee;
+        LoadoutData.ranged = ranged;
+        LoadoutData.rangedAmmo = rangedAmmo;
+        LoadoutData.holdingMelee = holdingMelee;
+    }
+
+    void RestoreLoadout()
+    {
+        if (!LoadoutData.HasSaved) return;
+
+        melee = LoadoutData.melee;
+        ranged = LoadoutData.ranged;
+        rangedAmmo = LoadoutData.rangedAmmo;
+        holdingMelee = LoadoutData.holdingMelee;
     }
 
     // Sets up the starting weapons, then lets the chosen card change them.
     // Called when the scene loads and again right after a card is picked.
     public void ApplyCard()
     {
+
         melee = startingMelee;
         ranged = startingRanged;
         rangedAmmo = ranged != null ? ranged.maxAmmo : 0;
@@ -70,6 +93,7 @@ public class PlayerShooting : MonoBehaviour
         var mouse = Mouse.current;
         var kb = Keyboard.current;
         if (mouse == null || kb == null) return;
+        if (PlayerFinisher.IsLocked) return;   // busy executing an enemy
 
         // 1 / 2: pick a slot directly
         if (kb.digit1Key.wasPressedThisFrame && melee != null) holdingMelee = true;
@@ -242,7 +266,7 @@ public class PlayerShooting : MonoBehaviour
         foreach (var hit in Physics2D.OverlapCircleAll(center, radius))
         {
             if (hit.gameObject == gameObject || hit.isTrigger) continue;
-            hit.GetComponent<IDamageable>()?.TakeDamage(w.damage, type);
+            hit.GetComponent<IDamageable>()?.TakeDamage(w.damage, type, KillStyle.Melee);
         }
     }
 
@@ -286,6 +310,8 @@ public class PlayerShooting : MonoBehaviour
 
     void OnGUI()
     {
+        if (Event.current.type != EventType.Repaint) return;
+
         int size = Mathf.RoundToInt(Screen.height * 0.03f);
         var style = new GUIStyle(GUI.skin.label) { fontSize = size, fontStyle = FontStyle.Bold };
 

@@ -26,6 +26,9 @@ public class PathGrid : MonoBehaviour
     int[] parent;
     byte[] state;   // 0 = unseen, 1 = open, 2 = closed
 
+    readonly List<int> open = new List<int>();
+    readonly List<Vector2> cells = new List<Vector2>();
+
     bool IsWall(Vector2 point)   // a wall blocks a cell, but an unlocked door doesn't (enemies can push it open)
     {
         foreach (var c in Physics2D.OverlapCircleAll(point, agentRadius, wallMask))
@@ -160,7 +163,7 @@ public class PathGrid : MonoBehaviour
         }
         System.Array.Clear(state, 0, n);
 
-        var open = new List<int>();
+        open.Clear();
         gCost[start] = 0f;
         parent[start] = -1;
         state[start] = 1;
@@ -215,7 +218,7 @@ public class PathGrid : MonoBehaviour
         if (state[goal] != 2) return false;   // never reached it
 
         // walk back from the goal to the start
-        var cells = new List<Vector2>();
+        cells.Clear();
         for (int c = goal; c != -1; c = parent[c])
             cells.Add(CellCenter(c % width, c / width));
         cells.Reverse();

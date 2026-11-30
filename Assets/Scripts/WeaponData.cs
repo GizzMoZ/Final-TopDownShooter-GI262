@@ -31,7 +31,6 @@ public class WeaponData : ScriptableObject
 
     [Header("Swing (melee animation)")]
     public float swingArc = 120f;         // degrees the weapon sweeps across the front. 0 = no sweep (use Thrust instead)
-    public float swingThrust = 0f;        // how far the weapon pushes forward during the swing (knife stab)
     public float swingTime = 0.15f;       // how long the swing takes, in seconds
     public Color slashColor = new Color(1f, 1f, 1f, 0.7f);   // color of the slash trail (alpha 0 = no trail)
 

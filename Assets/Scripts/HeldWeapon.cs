@@ -137,9 +137,6 @@ public class HeldWeapon : MonoBehaviour
             // sweep from the right side across the front to the left
             transform.localRotation = Quaternion.Euler(0f, 0f, Mathf.Lerp(-w.swingArc / 2f, w.swingArc / 2f, eased));
 
-            // stab: push forward and come back
-            sprite.localPosition = restPos + Vector3.up * (w.swingThrust * Mathf.Sin(c * Mathf.PI));
-
             yield return null;
         }
 

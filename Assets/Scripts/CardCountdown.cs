@@ -62,6 +62,8 @@ public class CardCountdown : MonoBehaviour   // Ace's countdown: the player dies
 
     void OnGUI()
     {
+        if (Event.current.type != EventType.Repaint) return;
+
         if (!running) return;
 
         CardData card = CardManager.Current;

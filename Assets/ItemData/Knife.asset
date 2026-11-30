@@ -26,13 +26,15 @@ MonoBehaviour:
   bulletSpeed: 0
   bulletLifetime: 0
   noiseRadius: 12
+  pierce: 0
+  killsAnyEnemy: 0
   isMelee: 1
-  meleeRange: 0.5
-  meleeRadius: 0.4
-  swingArc: 120
-  swingThrust: 0
-  swingTime: 0.1
+  meleeRange: 1
+  meleeRadius: 0.5
+  swingArc: 90
+  swingTime: 0.05
+  slashColor: {r: 1, g: 1, b: 1, a: 0.7}
   killsWhenThrown: 1
   stunDuration: 2
-  fireDelay: 1.5
+  fireDelay: 0.01
   damage: 1

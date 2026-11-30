@@ -15,6 +15,7 @@ public class EnemyVisionCone : MonoBehaviour
     Mesh mesh;
     MeshRenderer mr;
     Material mat;
+    Camera cam;
 
     readonly List<Vector3> verts = new List<Vector3>();
     readonly List<int> tris = new List<int>();
@@ -23,6 +24,7 @@ public class EnemyVisionCone : MonoBehaviour
     {
         ai = GetComponent<EnemyAI>();
         health = GetComponent<EnemyHealth>();
+        cam = Camera.main;
 
         Shader shader = Shader.Find("Sprites/Default");
         if (shader == null)
@@ -51,6 +53,14 @@ public class EnemyVisionCone : MonoBehaviour
         bool hidden = health != null && (health.IsDead || health.IsStunned);
         mr.enabled = !hidden;
         if (hidden) return;
+
+        if (cam != null)
+        {
+            float far = cam.orthographicSize * 2.5f + ai.SightRange;
+            bool tooFar = ((Vector2)cam.transform.position - (Vector2)transform.position).sqrMagnitude > far * far;
+            mr.enabled = !tooFar;
+            if (tooFar) return;
+        }
 
         bool alerted = ai.IsChasing;
         float angle = alerted ? 360f : ai.ViewAngle;

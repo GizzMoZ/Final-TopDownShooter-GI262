@@ -47,11 +47,18 @@ public class LevelClear : MonoBehaviour  // Counts the enemies in the scene. Whe
 
     void OnGUI()
     {
+        if (Event.current.type != EventType.Repaint) return;  
+
+        // hide everything here once the results screen is up
+        if (FloorFlow.Instance != null && !FloorFlow.Instance.IsPlaying) return;
+
         if (showEnemyCount)
         {
-            var count = new GUIStyle(GUI.skin.label) { fontSize = 20, fontStyle = FontStyle.Bold };
+            var count = new GUIStyle(GUI.skin.label)
+            { fontSize = 20, fontStyle = FontStyle.Bold, alignment = TextAnchor.LowerRight };
             count.normal.textColor = Color.white;
-            GUI.Label(new Rect(20, 100, 400, 30), "Enemies: " + EnemiesLeft + " / " + TotalEnemies, count);
+            GUI.Label(new Rect(Screen.width - 420, Screen.height - 86, 400, 30),
+                      "Enemies: " + EnemiesLeft + " / " + TotalEnemies, count);
         }
 
         if (!IsCleared || !showText) return;

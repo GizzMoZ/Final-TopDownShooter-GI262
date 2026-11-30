@@ -1,18 +1,28 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 public enum EnemyType { Normal, MeleeOnly, RangedOnly }
 
 public class EnemyHealth : MonoBehaviour, IDamageable
 {
-    // Raised once whenever an enemy dies. Cards like Ace and the floor-clear check listen to this.
+    // Raised once whenever an enemy dies (no details). Used by the Ace timer and the floor-clear check.
     public static event System.Action Killed;
+
+    // Raised once whenever an enemy dies, with details. Used by the score.
+    public static event System.Action<KillInfo> KilledWithInfo;
 
     // How many enemies are still alive in the scene
     public static int Alive { get; private set; }
 
+    static readonly List<EnemyHealth> all = new List<EnemyHealth>();
+    public static IReadOnlyList<EnemyHealth> All => all;   // every enemy that is still alive
+
     [SerializeField] EnemyType type = EnemyType.Normal;
     [SerializeField] int health = 1;
+
+    [Header("Score")]
+    [SerializeField] int scoreValue = 100;      // base points for killing this enemy
 
     [Header("Drop on death")]
     [SerializeField] WeaponData dropWeapon;     // only used if the enemy carries no weapon (EnemyWeapon)
@@ -36,7 +46,11 @@ public class EnemyHealth : MonoBehaviour, IDamageable
 
     // a fresh Play session starts with no enemies counted
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    static void ResetStatics() { Alive = 0; }
+    static void ResetStatics()
+    {
+        Alive = 0;
+        all.Clear();
+    }
 
     void Awake()
     {
@@ -46,15 +60,18 @@ public class EnemyHealth : MonoBehaviour, IDamageable
 
         baseColor = sr.color;   // whatever you set on the Sprite Renderer
         Alive++;
+        all.Add(this);
     }
 
     void OnDestroy()
     {
+        all.Remove(this);
+
         // an enemy that is removed while still alive (scene reload, Destroy) no longer counts
         if (!IsDead) Alive = Mathf.Max(0, Alive - 1);
     }
 
-    public void TakeDamage(int amount, DamageType damageType)
+    public void TakeDamage(int amount, DamageType damageType, KillStyle style = KillStyle.Gun)
     {
         if (IsDead) return;
 
@@ -70,7 +87,14 @@ public class EnemyHealth : MonoBehaviour, IDamageable
         }
 
         health -= amount;
-        if (health <= 0) Die();
+        if (health <= 0) Die(style);
+    }
+
+    // A finisher: kills this enemy whatever its type (the player executes a stunned enemy)
+    public void Execute()
+    {
+        if (IsDead) return;
+        Die(KillStyle.Finisher);
     }
 
     public void Stun(float duration)
@@ -100,11 +124,16 @@ public class EnemyHealth : MonoBehaviour, IDamageable
         if (!IsDead) sr.color = IsStunned ? StunColor : baseColor;
     }
 
-    void Die()
+    void Die(KillStyle style)
     {
+        // was it unaware of the player? (an enemy that is not chasing has not noticed you)
+        var ai = GetComponent<EnemyAI>();
+        bool unaware = ai != null && !ai.IsChasing;
+
         IsDead = true;
         IsStunned = false;
         Alive = Mathf.Max(0, Alive - 1);
+        all.Remove(this);
         StopAllCoroutines();
 
         col.enabled = false;
@@ -114,7 +143,6 @@ public class EnemyHealth : MonoBehaviour, IDamageable
             rb.simulated = false;
         }
 
-        var ai = GetComponent<EnemyAI>();
         if (ai != null) ai.enabled = false;
 
         // Drop the weapon it is carrying with the ammo it has left.
@@ -146,6 +174,14 @@ public class EnemyHealth : MonoBehaviour, IDamageable
         sr.color = DeadColor;
         sr.sortingOrder -= 1;
 
-        Killed?.Invoke();   // tells listeners an enemy just died (Alive is already updated)
+        // tell the score first, then everyone who only needs to know it died
+        KilledWithInfo?.Invoke(new KillInfo
+        {
+            baseScore = scoreValue,
+            style = style,
+            unaware = unaware,
+            position = transform.position
+        });
+        Killed?.Invoke();
     }
 }

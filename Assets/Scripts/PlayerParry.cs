@@ -143,15 +143,19 @@ public class PlayerParry : MonoBehaviour
         return true;
     }
 
-    // reflects the nearest enemy bullet inside the swing area toward the mouse (one bullet per parry)
+    // reflects the bullet or stuns the attacker, and resets the parry cooldown
+    static readonly Collider2D[] parryHits = new Collider2D[32];
+    static readonly ContactFilter2D AnyFilter = new ContactFilter2D().NoFilter();
+
     bool TryParryBullet(CardData card)
     {
         EnemyBullet best = null;
         float bestDist = float.MaxValue;
 
-        foreach (var hit in Physics2D.OverlapCircleAll(zoneCenter, zoneRadius))
+        int n = Physics2D.OverlapCircle(zoneCenter, zoneRadius, AnyFilter, parryHits);
+        for (int i = 0; i < n; i++)
         {
-            var b = hit.GetComponent<EnemyBullet>();
+            var b = parryHits[i].GetComponent<EnemyBullet>();
             if (b == null || b.IsReflected) continue;
 
             float d = ((Vector2)b.transform.position - zoneCenter).sqrMagnitude;
@@ -259,6 +263,8 @@ public class PlayerParry : MonoBehaviour
 
     void OnGUI()
     {
+        if (Event.current.type != EventType.Repaint) return;
+
         CardData card = CardManager.Current;
         if (card == null || !card.hasParry || card.parryOnSwing) return;   // nothing to show when every swing parries
 

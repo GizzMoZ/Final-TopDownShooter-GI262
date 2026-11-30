@@ -1,16 +1,10 @@
 fileFormatVersion: 2
-guid: f911c2a7c21f60148835a9145b79f315
+guid: de573de993513c948a9827a3b81d47fd
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -2679396963611878172
-    second: sprPBackCut2_strip3_0
-  - first:
-      213: 8886419100541755887
-    second: sprPBackCut2_strip3_1
-  - first:
-      213: -4310028650071663037
-    second: sprPBackCut2_strip3_2
+      213: -6197018883968922237
+    second: App1e_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -43,7 +37,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -52,7 +46,7 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 2
+  spriteMode: 1
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
@@ -81,7 +75,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -119,13 +113,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: sprPBackCut2_strip3_0
+      name: App1e_0
       rect:
         serializedVersion: 2
-        x: 8
-        y: 17
-        width: 51
-        height: 27
+        x: 29
+        y: 69
+        width: 392
+        height: 342
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -134,52 +128,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 4ec57ab58aed0dad0800000000000000
-      internalID: -2679396963611878172
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sprPBackCut2_strip3_1
-      rect:
-        serializedVersion: 2
-        x: 68
-        y: 4
-        width: 51
-        height: 52
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: fe1a905f617e25b70800000000000000
-      internalID: 8886419100541755887
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sprPBackCut2_strip3_2
-      rect:
-        serializedVersion: 2
-        x: 128
-        y: 17
-        width: 52
-        height: 28
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 34ed8bc37c3bf24c0800000000000000
-      internalID: -4310028650071663037
+      spriteID: 38d05a28824cff9a0800000000000000
+      internalID: -6197018883968922237
       vertices: []
       indices: 
       edges: []
@@ -188,7 +138,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 5e97eb03825dee720800000000000000
     internalID: 0
     vertices: []
     indices: 
@@ -198,9 +148,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      sprPBackCut2_strip3_0: -2679396963611878172
-      sprPBackCut2_strip3_1: 8886419100541755887
-      sprPBackCut2_strip3_2: -4310028650071663037
+      App1e_0: -6197018883968922237
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

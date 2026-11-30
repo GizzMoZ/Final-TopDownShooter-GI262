@@ -75,14 +75,11 @@ MonoBehaviour:
   length: 1
   thickness: 0.18
   leafSprite: {fileID: 0}
-  doorColor: {r: 0.55, g: 0.36, b: 0.2, a: 1}
+  doorColor: {r: 0.5849056, g: 0.28284281, b: 0.024830889, a: 1}
   lockedColor: {r: 0.8, g: 0.2, b: 0.2, a: 1}
   sortingOrder: 2
   requiredKeyId: 
   keyIsUsedUp: 1
-  pushAngle: 85
   openAngle: 100
-  closeDelay: 0.35
-  pushKick: 300
-  stiffness: 120
-  damping: 14
+  swingTime: 0.12
+  enemiesOpen: 1
